@@ -1,0 +1,822 @@
+:root {
+  --ink: #0f172a;
+  --accent: #2563eb;
+  --paper: #f8fafc;
+  --card: #ffffff;
+  --line: #e2e8f0;
+  --muted: #475569;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.nav-link {
+  color: #334155;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.4rem 0.55rem;
+  border-radius: 0.4rem;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--ink);
+  background: #f1f5f9;
+}
+
+.nav-link.is-active {
+  box-shadow: inset 0 -2px 0 var(--accent);
+  border-radius: 0.4rem 0.4rem 0 0;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-print {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  border-radius: 0.75rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+}
+
+.btn-primary.hidden {
+  display: none;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-secondary,
+.btn-print {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-secondary:hover,
+.btn-print:hover {
+  background: #eff6ff;
+  border-color: #60a5fa;
+  color: #1d4ed8;
+}
+
+.btn-export {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-export:hover {
+  background: #eff6ff;
+  border-color: #60a5fa;
+  color: #1d4ed8;
+}
+
+@media (min-width: 640px) {
+  .btn-primary.sm:inline-flex {
+    display: inline-flex;
+  }
+}
+
+.field-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.35rem;
+}
+
+.field-label.has-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.mask-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.mask-count.is-complete,
+.mask-count.text-emerald-600 {
+  color: #059669;
+}
+
+.field-input,
+.field-select,
+.field-textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.925rem;
+  outline: none;
+}
+
+.field-input:focus,
+.field-select:focus,
+.field-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.field-input.is-invalid,
+.field-input.is-invalid:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+.field-error {
+  margin-top: 0.3rem;
+  color: #dc2626;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.field-hint {
+  margin-top: 0.3rem;
+  color: #64748b;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.form-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 1rem;
+}
+
+.form-card-title {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: default;
+}
+
+.form-card-body {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 1280px) {
+  .preview-column {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+  }
+}
+
+.constructor-form {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.preview-wrap {
+  background: #e2e8f0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.25rem;
+  overflow: auto;
+}
+
+.a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  padding: 20mm 15mm 20mm 25mm;
+  font-family: "Times New Roman", "PT Serif", Times, serif;
+  font-size: 12pt;
+  line-height: 1.45;
+  text-rendering: auto;
+}
+
+.a4-sheet.is-pdf-render p {
+  font-family: "Liberation Serif", "PT Serif", "DejaVu Serif", serif !important;
+  text-align: left !important;
+  word-spacing: normal !important;
+  letter-spacing: normal !important;
+  text-rendering: auto !important;
+}
+
+.a4-sheet h1 {
+  font-size: 14pt;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 1.1rem;
+}
+
+.a4-sheet h2 {
+  font-size: 12pt;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  margin: 1rem 0 0.55rem;
+}
+
+.a4-sheet p {
+  margin: 0 0 0.45rem;
+  text-align: justify;
+  text-indent: 1.25cm;
+}
+
+.a4-sheet p.no-indent,
+.a4-sheet .meta-row,
+.a4-sheet .sign-block p {
+  text-indent: 0;
+  text-align: left;
+}
+
+.a4-sheet .meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.a4-sheet .placeholder {
+  color: #64748b;
+}
+
+.a4-sheet.custom-sheet {
+  white-space: pre-wrap;
+  text-align: justify;
+}
+
+.a4-sheet .field-empty {
+  background: #dbeafe;
+  color: #1e3a8a;
+  padding: 0 0.15em;
+  border-radius: 2px;
+}
+
+.dropzone {
+  border: 1px dashed #94a3b8;
+  border-radius: 10px;
+  background: #f8fafc;
+  padding: 0.9rem 1rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.dropzone.is-dragover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.hint-chip {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.hint-chip:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.a4-sheet h2,
+.a4-sheet h3 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.a4-sheet p,
+.a4-sheet tr,
+.a4-sheet h2,
+.a4-sheet h3,
+.signature-section,
+.signature-block,
+.a4-sheet .sign-grid,
+.a4-sheet .sign-block {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.signature-section {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+}
+
+.a4-sheet .sign-grid,
+.signature-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 0 1.5rem;
+  margin-top: 1.2rem;
+  align-items: stretch;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+}
+
+.a4-sheet .sign-block {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+.a4-sheet .sign-block .sign-details {
+  flex: 1 1 auto;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+.a4-sheet .sign-footer {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  padding-top: 1.2rem;
+  margin-top: 0;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+}
+
+.a4-sheet .sign-footer .sign-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+}
+
+.a4-sheet .sign-line {
+  width: 180px;
+  border-bottom: 1px solid #111111;
+  height: 1.5rem;
+}
+
+.a4-sheet .sign-footer p {
+  font-size: 9pt;
+  color: #334155;
+  margin-top: 2px;
+  margin-bottom: 0;
+}
+
+.a4-sheet.is-pdf-render .sign-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  grid-template-rows: auto auto !important;
+  gap: 0 1.5rem !important;
+  width: 100% !important;
+  table-layout: auto !important;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+}
+
+.a4-sheet.is-pdf-render .sign-block {
+  vertical-align: top !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+.a4-sheet.is-pdf-render .sign-footer {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 1.5rem !important;
+  padding-top: 1.2rem !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+.a4-sheet.is-pdf-render .sign-footer .sign-col {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+.toggle {
+  display: inline-flex;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.toggle button {
+  min-width: 72px;
+  padding: 0.5rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  background: #ffffff;
+  color: #334155;
+}
+
+.toggle button.is-on {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 1rem 0;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item p {
+  color: var(--muted);
+  padding-bottom: 1rem;
+}
+
+.faq-accordion .faq-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  padding: 1rem 0;
+  font-weight: 600;
+  list-style: none;
+  transition: color 0.15s ease;
+}
+
+.faq-accordion .faq-summary:hover {
+  color: #2563eb;
+}
+
+.faq-accordion .faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-accordion .faq-chevron {
+  flex-shrink: 0;
+  color: #64748b;
+  transition: transform 0.2s ease, color 0.15s ease;
+}
+
+.faq-accordion .faq-summary:hover .faq-chevron {
+  color: #2563eb;
+}
+
+.faq-accordion .faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-accordion .faq-panel {
+  overflow: hidden;
+  transition: height 0.25s ease;
+}
+
+.faq-accordion .faq-panel p {
+  margin: 0;
+}
+
+@media (max-width: 1279px) {
+  .a4-sheet {
+    width: 100%;
+    min-height: auto;
+    padding: 18px 16px 22px;
+    font-size: 11.5pt;
+  }
+}
+
+#document-sheet .signature-section {
+  display: block !important;
+  width: 98% !important;
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+}
+
+#document-sheet .sign-footer {
+  display: flex !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  margin-top: 24px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+}
+
+#document-sheet .sign-footer .sign-col {
+  width: 47% !important;
+  display: block !important;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+}
+
+#document-sheet .sign-footer .sign-line {
+  display: block !important;
+  width: 90% !important;
+  height: 16px !important;
+  border-bottom: 1px solid #0f172a !important;
+  margin-bottom: 4px !important;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 20mm 15mm 20mm 25mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  .no-print,
+  .site-header,
+  .site-footer,
+  .constructor-form,
+  .preview-toolbar,
+  .page-extra {
+    display: none !important;
+  }
+
+  .preview-wrap {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  #print-area {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  .a4-sheet {
+    width: auto !important;
+    min-height: auto !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    font-size: 12pt !important;
+  }
+
+  .a4-sheet h2,
+  .a4-sheet h3 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .a4-sheet p,
+  .a4-sheet tr,
+  .a4-sheet h2,
+  .a4-sheet h3,
+  .signature-section,
+  .signature-block,
+  .a4-sheet .sign-grid,
+  .a4-sheet .sign-block {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .a4-sheet .field-empty {
+    background: transparent !important;
+    color: inherit !important;
+    padding: 0 !important;
+  }
+
+  .constructor-layout {
+    display: block !important;
+  }
+}
+
+/* ВАЖНО: Правила для .is-pdf-render дублируют @media print */
+.a4-sheet.is-pdf-render,
+.a4-sheet.is-pdf-render * {
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+.a4-sheet.is-pdf-render *:not(.html2pdf__page-break) {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.a4-sheet.is-pdf-render .html2pdf__page-break {
+  height: 0 !important;
+  min-height: 0 !important;
+}
+
+/* Дублируем правила из @media print для .is-pdf-render */
+.a4-sheet.is-pdf-render {
+  width: auto !important;
+  min-height: auto !important;
+  margin: 0 auto !important;
+  box-shadow: none !important;
+  font-size: 12pt !important;
+}
+
+.a4-sheet.is-pdf-render h2,
+.a4-sheet.is-pdf-render h3 {
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+}
+
+/* Ключевое: break-inside: avoid для всех элементов как в @media print */
+.a4-sheet.is-pdf-render p,
+.a4-sheet.is-pdf-render tr,
+.a4-sheet.is-pdf-render h2,
+.a4-sheet.is-pdf-render h3,
+.a4-sheet.is-pdf-render .signature-section,
+.a4-sheet.is-pdf-render .signature-block,
+.a4-sheet.is-pdf-render .sign-grid,
+.a4-sheet.is-pdf-render .sign-block {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.a4-sheet.is-pdf-render .field-empty {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+}
+
+.a4-sheet.is-pdf-render .signature-section {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  padding-bottom: 18px !important;
+}
+
+.a4-sheet.is-pdf-render .sign-grid {
+  grid-template-rows: auto auto !important;
+}
+
+.a4-sheet.is-pdf-render .sign-block p {
+  margin-bottom: 0.25rem !important;
+  line-height: 1.35 !important;
+}
+
+.a4-sheet.is-pdf-render .sign-footer {
+  margin-top: 1rem !important;
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+}
+
+#print-area {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+.a4-sheet .sign-columns,
+.a4-sheet .sign-col {
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  display: block;
+}
+
+.a4-sheet .sign-columns {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+}
+
+.a4-sheet .signature-section,
+.a4-sheet .sign-columns,
+.a4-sheet .sign-columns td,
+.a4-sheet .sign-col {
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+}
+
+.a4-sheet .sign-columns td {
+  vertical-align: top !important;
+}
+
+#document-sheet .signature-section table,
+#document-sheet .signature-section table td {
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+#document-sheet .signature-section table td p {
+  margin-bottom: 4px !important;
+  line-height: 1.35 !important;
+  font-size: 12pt !important;
+}
+
+#document-sheet .signature-section table td p:last-child {
+  margin-bottom: 0 !important;
+}

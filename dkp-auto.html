@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Договор купли-продажи автомобиля онлайн (ДКП) — БланкПро</title>
+  <meta name="description"
+    content="Конструктор договора купли-продажи автомобиля (ДКП ТС) для ГИБДД: живой предпросмотр листа А4, сумма прописью, скачивание в Word (.docx), PDF и печать без регистрации." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { ink: "#0F172A", accent: "#2563EB", paper: "#F8FAFC" },
+          fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/app.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Сколько экземпляров ДКП автомобиля нужно распечатать?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Договор купли-продажи транспортного средства распечатывается и подписывается в трёх экземплярах: один остаётся у Продавца, один у Покупателя и третий передаётся в подразделение ГИБДД при постановке автомобиля на учёт." }
+      },
+      {
+        "@type": "Question",
+        "name": "Нужно ли заверять договор купли-продажи авто у нотариуса?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Нет, по законодательству РФ договор купли-продажи автомобиля между физическими лицами заключается в простой письменной форме и не требует нотариального удостоверения." }
+      },
+      {
+        "@type": "Question",
+        "name": "В какой срок нужно поставить автомобиль на учёт в ГИБДД?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Покупатель обязан зарегистрировать транспортное средство на своё имя в течение 10 календарных дней с даты подписания договора купли-продажи." }
+      },
+      {
+        "@type": "Question",
+        "name": "Как заполнять графу ПТС, если на автомобиль оформлен электронный ПТС (ЭПТС)?",
+        "acceptedAnswer": { "@type": "Answer", "text": "При наличии электронного паспорта транспортного средства в поле ПТС указывается 15-значный номер записи из системы электронных паспортов (ЭПТС) и дата его оформления." }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body class="bg-paper text-ink" data-page="dkp-auto" data-pdf-name="dkp-avtomobilya.pdf">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-8 pb-4 no-print">
+      <p class="text-sm font-semibold text-accent">Конструктор · глава 30 ГК РФ</p>
+      <h1 class="text-3xl font-bold tracking-tight mt-1">Договор купли-продажи автомобиля</h1>
+      <p class="text-slate-600 mt-2 max-w-3xl">Заполните данные продавца, покупателя и автомобиля — бланк ДКП для ГИБДД
+        обновится сразу. Стоимость переводится в рубли и копейки прописью. Скачивается в Word (.docx), PDF или
+        отправляется на печать.</p>
+    </section>
+
+    <section
+      class="constructor-layout max-w-[1440px] mx-auto px-4 sm:px-6 pb-10 grid xl:grid-cols-[minmax(340px,440px)_1fr] gap-6 items-start">
+      <form id="dkp-form" class="constructor-form space-y-3" autocomplete="on">
+        <div class="form-card" data-section="1">
+          <h2 class="form-card-title">1. Город и дата</h2>
+          <div class="form-card-body sm:grid-cols-2">
+            <div>
+              <label class="field-label" for="city">Город</label>
+              <input class="field-input" id="city" name="city" placeholder="Москва" />
+            </div>
+            <div>
+              <label class="field-label" for="contractDate">Дата договора</label>
+              <input class="field-input date-input" id="contractDate" name="contractDate" type="text"
+                inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10" autocomplete="off" data-mask="date"
+                data-date-kind="document" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card" data-section="2">
+          <h2 class="form-card-title">2. Продавец</h2>
+          <div class="form-card-body">
+            <div>
+              <label class="field-label" for="sellerName">ФИО</label>
+              <input class="field-input" id="sellerName" name="sellerName" placeholder="Иванов Иван Иванович" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="field-label" for="sellerBirthDate">Дата рождения</label>
+                <input class="field-input date-input" id="sellerBirthDate" name="sellerBirthDate" type="text"
+                  inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10" autocomplete="off" data-mask="date"
+                  data-date-kind="birth" />
+              </div>
+              <div>
+                <label class="field-label has-count" for="sellerPassportCode"><span>Код подразделения</span><span
+                    class="mask-count" data-count-for="sellerPassportCode">0/6</span></label>
+                <input class="field-input" id="sellerPassportCode" name="sellerPassportCode" placeholder="000-000"
+                  maxlength="7" inputmode="numeric" data-mask="dept" data-digits="6" />
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="field-label has-count" for="sellerPassportSeries"><span>Серия паспорта</span><span
+                    class="mask-count" data-count-for="sellerPassportSeries">0/4</span></label>
+                <input class="field-input" id="sellerPassportSeries" name="sellerPassportSeries" placeholder="0000"
+                  maxlength="4" inputmode="numeric" data-mask="digits" data-digits="4"
+                  data-next="sellerPassportNumber" />
+              </div>
+              <div>
+                <label class="field-label has-count" for="sellerPassportNumber"><span>Номер паспорта</span><span
+                    class="mask-count" data-count-for="sellerPassportNumber">0/6</span></label>
+                <input class="field-input" id="sellerPassportNumber" name="sellerPassportNumber" placeholder="000000"
+                  maxlength="6" inputmode="numeric" data-mask="digits" data-digits="6" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="sellerPassportIssued">Кем выдан</label>
+              <input class="field-input" id="sellerPassportIssued" name="sellerPassportIssued"
+                placeholder="ОВД района Тверской г. Москвы" />
+            </div>
+            <div>
+              <label class="field-label" for="sellerPassportDate">Дата выдачи паспорта</label>
+              <input class="field-input date-input" id="sellerPassportDate" name="sellerPassportDate" type="text"
+                inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10" autocomplete="off" data-mask="date"
+                data-date-kind="issue" />
+            </div>
+            <div>
+              <label class="field-label" for="sellerAddress">Адрес регистрации</label>
+              <input class="field-input" id="sellerAddress" name="sellerAddress"
+                placeholder="г. Москва, ул. ..., д. ..., кв. ..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card" data-section="3">
+          <h2 class="form-card-title">3. Покупатель</h2>
+          <div class="form-card-body">
+            <div>
+              <label class="field-label" for="buyerName">ФИО</label>
+              <input class="field-input" id="buyerName" name="buyerName" placeholder="Петров Пётр Петрович" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="field-label" for="buyerBirthDate">Дата рождения</label>
+                <input class="field-input date-input" id="buyerBirthDate" name="buyerBirthDate" type="text"
+                  inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10" autocomplete="off" data-mask="date"
+                  data-date-kind="birth" />
+              </div>
+              <div>
+                <label class="field-label has-count" for="buyerPassportCode"><span>Код подразделения</span><span
+                    class="mask-count" data-count-for="buyerPassportCode">0/6</span></label>
+                <input class="field-input" id="buyerPassportCode" name="buyerPassportCode" placeholder="000-000"
+                  maxlength="7" inputmode="numeric" data-mask="dept" data-digits="6" />
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="field-label has-count" for="buyerPassportSeries"><span>Серия паспорта</span><span
+                    class="mask-count" data-count-for="buyerPassportSeries">0/4</span></label>
+                <input class="field-input" id="buyerPassportSeries" name="buyerPassportSeries" placeholder="0000"
+                  maxlength="4" inputmode="numeric" data-mask="digits" data-digits="4"
+                  data-next="buyerPassportNumber" />
+              </div>
+              <div>
+                <label class="field-label has-count" for="buyerPassportNumber"><span>Номер паспорта</span><span
+                    class="mask-count" data-count-for="buyerPassportNumber">0/6</span></label>
+                <input class="field-input" id="buyerPassportNumber" name="buyerPassportNumber" placeholder="000000"
+                  maxlength="6" inputmode="numeric" data-mask="digits" data-digits="6" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="buyerPassportIssued">Кем выдан</label>
+              <input class="field-input" id="buyerPassportIssued" name="buyerPassportIssued"
+                placeholder="ОВД района Арбат г. Москвы" />
+            </div>
+            <div>
+              <label class="field-label" for="buyerPassportDate">Дата выдачи паспорта</label>
+              <input class="field-input date-input" id="buyerPassportDate" name="buyerPassportDate" type="text"
+                inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10" autocomplete="off" data-mask="date"
+                data-date-kind="issue" />
+            </div>
+            <div>
+              <label class="field-label" for="buyerAddress">Адрес регистрации</label>
+              <input class="field-input" id="buyerAddress" name="buyerAddress"
+                placeholder="г. Москва, ул. ..., д. ..., кв. ..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card" data-section="4">
+          <h2 class="form-card-title">4. Сведения об автомобиле</h2>
+          <div class="form-card-body">
+            <div>
+              <label class="field-label" for="carBrand">Марка и модель ТС</label>
+              <input class="field-input" id="carBrand" name="carBrand" placeholder="Toyota Camry" />
+            </div>
+            <div>
+              <label class="field-label has-count" for="carVin"><span>Идентификационный номер (VIN)</span><span
+                  class="mask-count" id="vinCount">0/17</span></label>
+              <input class="field-input uppercase" id="carVin" name="carVin" placeholder="XW7BF4FK50S123456"
+                maxlength="17" autocomplete="off" />
+              <p class="field-hint">17 знаков (латинские буквы, кроме I, O, Q, и цифры)</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="field-label" for="carType">Тип ТС</label>
+                <input class="field-input" id="carType" name="carType" placeholder="Легковой" />
+              </div>
+              <div>
+                <label class="field-label" for="carCategory">Категория ТС</label>
+                <select class="field-select" id="carCategory" name="carCategory">
+                  <option value="B">B (легковые)</option>
+                  <option value="A">A (мотоциклы)</option>
+                  <option value="C">C (грузовые)</option>
+                  <option value="D">D (автобусы)</option>
+                  <option value="E">E (прицепы)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="field-label" for="carYear">Год выпуска</label>
+                <input class="field-input" id="carYear" name="carYear" placeholder="2019" maxlength="4"
+                  inputmode="numeric" data-mask="digits" data-digits="4" />
+              </div>
+              <div>
+                <label class="field-label" for="carColor">Цвет кузова</label>
+                <input class="field-input" id="carColor" name="carColor" placeholder="Белый" />
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="field-label" for="carBody">Номер кузова / шасси</label>
+                <input class="field-input uppercase" id="carBody" name="carBody" placeholder="Совпадает с VIN" />
+              </div>
+              <div>
+                <label class="field-label" for="carPlate">Гос. рег. знак (если есть)</label>
+                <input class="field-input uppercase" id="carPlate" name="carPlate" placeholder="А 123 АА 777"
+                  maxlength="12" />
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="field-label" for="ptsNumber">Серия и номер ПТС / ЭПТС</label>
+                <input class="field-input uppercase" id="ptsNumber" name="ptsNumber" placeholder="77 УО 123456" />
+              </div>
+              <div>
+                <label class="field-label" for="ptsDate">Дата выдачи ПТС</label>
+                <input class="field-input date-input" id="ptsDate" name="ptsDate" type="text" inputmode="numeric"
+                  placeholder="ДД.ММ.ГГГГ" maxlength="10" autocomplete="off" data-mask="date" data-date-kind="issue" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="ptsIssued">Кем выдан ПТС</label>
+              <input class="field-input" id="ptsIssued" name="ptsIssued"
+                placeholder="ООО «Тойота Мотор» / Центральная акцизная таможня" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="field-label" for="stsNumber">Серия и номер СТС</label>
+                <input class="field-input uppercase" id="stsNumber" name="stsNumber" placeholder="99 12 345678" />
+              </div>
+              <div>
+                <label class="field-label" for="stsDate">Дата выдачи СТС</label>
+                <input class="field-input date-input" id="stsDate" name="stsDate" type="text" inputmode="numeric"
+                  placeholder="ДД.ММ.ГГГГ" maxlength="10" autocomplete="off" data-mask="date" data-date-kind="issue" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="stsIssued">Кем выдан СТС</label>
+              <input class="field-input" id="stsIssued" name="stsIssued"
+                placeholder="МОГТОРЭР № 1 ГИБДД ГУ МВД России по г. Москве" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card" data-section="5">
+          <h2 class="form-card-title">5. Стоимость и расчёты</h2>
+          <div class="form-card-body">
+            <div>
+              <label class="field-label" for="carPrice">Стоимость автомобиля, ₽</label>
+              <input class="field-input" id="carPrice" name="carPrice" inputmode="numeric" placeholder="1500000"
+                data-mask="amount" />
+              <p id="priceWordsHint" class="text-xs text-slate-500 mt-1"></p>
+            </div>
+            <div>
+              <label class="field-label" for="paymentMethod">Порядок оплаты</label>
+              <select class="field-select" id="paymentMethod" name="paymentMethod">
+                <option value="cash_on_sign">Наличными денежными средствами при подписании договора</option>
+                <option value="transfer_on_sign">Безналичным переводом на счёт Продавца при подписании договора</option>
+                <option value="paid_before">Оплачено Покупателем в полном объёме до подписания договора</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="keysCount">Количество передаваемых ключей, шт.</label>
+              <input class="field-input" id="keysCount" name="keysCount" inputmode="numeric" maxlength="2"
+                placeholder="2" value="2" data-mask="digits" />
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="preview-column">
+        <div class="preview-toolbar no-print grid grid-cols-3 gap-3 mb-3">
+          <button type="button" id="download-docx"
+            class="btn-export h-11 w-full px-5 text-sm font-semibold rounded-xl transition-colors bg-white border border-slate-300 text-slate-800 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700">Скачать
+            Word (.docx)</button>
+          <button type="button" id="download-pdf"
+            class="btn-export h-11 w-full px-5 text-sm font-semibold rounded-xl transition-colors bg-white border border-slate-300 text-slate-800 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700">Скачать
+            PDF</button>
+          <button type="button" id="print-doc"
+            class="btn-export h-11 w-full px-5 text-sm font-semibold rounded-xl transition-colors bg-white border border-slate-300 text-slate-800 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700">Печать</button>
+        </div>
+        <div class="preview-wrap">
+          <div id="print-area">
+            <article id="document-sheet" class="a4-sheet" aria-live="polite"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-extra max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-2xl font-bold">Что проверить перед покупкой и продажей автомобиля</h2>
+        <ol class="mt-4 space-y-3 text-slate-700 list-decimal pl-5">
+          <li>Сверьте паспорт Продавца с данными собственника в ПТС и СТС. Если автомобиль продаёт не собственник,
+            проверьте нотариальную доверенность с правом продажи.</li>
+          <li>Проверьте VIN-номер и номер кузова на табличках автомобиля — они должны без расхождений совпадать с
+            записями в ПТС и СТС.</li>
+          <li>Пробейте автомобиль по базам ГИБДД (ограничения на регистрационные действия, розыск, ДТП) и в Реестре
+            уведомлений о залоге движимого имущества ФНП.</li>
+          <li>Укажите в договоре реальную полную стоимость автомобиля цифрами и прописью — при расторжении сделки или
+            споре суд ориентируется на сумму, зафиксированную в ДКП.</li>
+          <li>Распечатайте и подпишите 3 одинаковых экземпляра договора: для Продавца, для Покупателя и для подачи в
+            ГИБДД при перерегистрации.</li>
+          <li>После передачи автомобиля и денег внесите запись о новом собственнике в бумажный ПТС (или переоформите
+            запись на портале СЭП для электронного ПТС).</li>
+        </ol>
+        <p class="text-sm text-slate-500 mt-4">Памятка носит справочный характер и не заменяет юридическую проверку
+          конкретной сделки.</p>
+      </div>
+    </section>
+
+    <section class="page-extra max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-2xl font-bold">Вопросы по договору купли-продажи автомобиля</h2>
+        <div class="faq-accordion mt-3">
+          <details class="faq-item" open>
+            <summary class="faq-summary">Сколько экземпляров ДКП автомобиля нужно распечатать?<svg
+                class="faq-chevron w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg></summary>
+            <p>Договор купли-продажи транспортного средства распечатывается и подписывается в трёх экземплярах: один
+              остаётся у Продавца, один у Покупателя и третий передаётся в подразделение ГИБДД при постановке автомобиля
+              на учёт.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Нужно ли заверять договор купли-продажи авто у нотариуса?<svg
+                class="faq-chevron w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg></summary>
+            <p>Нет, по законодательству РФ договор купли-продажи автомобиля между физическими лицами заключается в
+              простой письменной форме и не требует нотариального удостоверения.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">В какой срок нужно поставить автомобиль на учёт в ГИБДД?<svg
+                class="faq-chevron w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg></summary>
+            <p>Покупатель обязан зарегистрировать транспортное средство на своё имя в течение 10 календарных дней с даты
+              подписания договора купли-продажи. Если Покупатель не сделал этого вовремя, Продавец вправе прекратить
+              регистрацию через Госуслуги по истечении 10 дней.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Как заполнять графу ПТС, если на автомобиль оформлен электронный ПТС
+              (ЭПТС)?<svg class="faq-chevron w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg></summary>
+            <p>При наличии электронного паспорта транспортного средства в поле ПТС указывается 15-значный номер записи
+              из системы электронных паспортов (ЭПТС) и дата его оформления.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/docx@7.8.2/build/index.js"></script>
+  <script src="https://unpkg.com/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="js/money.js"></script>
+  <script src="js/masks.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/dkp-auto.js?v=99"></script>
+</body>
+
+</html>

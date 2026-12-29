@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Расписка в получении денежных средств онлайн — скачать Word и PDF | БланкПро</title>
+
+  <meta name="description"
+    content="Конструктор договора купли-продажи автомобиля (ДКП ТС) для ГИБДД: живой предпросмотр листа А4, сумма прописью, скачивание в Word (.docx), PDF и печать без регистрации." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { ink: "#0F172A", accent: "#2563EB", paper: "#F8FAFC" },
+          fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/app.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Сколько экземпляров ДКП автомобиля нужно распечатать?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Договор купли-продажи транспортного средства распечатывается и подписывается в трёх экземплярах: один остаётся у Продавца, один у Покупателя и третий передаётся в подразделение ГИБДД при постановке автомобиля на учёт." }
+      },
+      {
+        "@type": "Question",
+        "name": "Нужно ли заверять договор купли-продажи авто у нотариуса?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Нет, по законодательству РФ договор купли-продажи автомобиля между физическими лицами заключается в простой письменной форме и не требует нотариального удостоверения." }
+      },
+      {
+        "@type": "Question",
+        "name": "В какой срок нужно поставить автомобиль на учёт в ГИБДД?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Покупатель обязан зарегистрировать транспортное средство на своё имя в течение 10 календарных дней с даты подписания договора купли-продажи." }
+      },
+      {
+        "@type": "Question",
+        "name": "Как заполнять графу ПТС, если на автомобиль оформлен электронный ПТС (ЭПТС)?",
+        "acceptedAnswer": { "@type": "Answer", "text": "При наличии электронного паспорта транспортного средства в поле ПТС указывается 15-значный номер записи из системы электронных паспортов (ЭПТС) и дата его оформления." }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body data-page="raspiska" data-pdf-name="raspiska.pdf">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-8 pb-4 no-print">
+      <p class="text-sm font-semibold text-accent">Конструктор · ст. 807–810 ГК РФ</p>
+      <h1 class="text-3xl font-bold tracking-tight mt-1">Расписка в получении денежных средств</h1>
+      <p class="text-slate-600 mt-2 max-w-3xl">Заполните данные сторон и сумму — расписка в получении денег в долг или
+        задатка обновится сразу. Сумма переводится в рубли и копейки прописью. Скачивается в Word (.docx), PDF или
+        отправляется на печать.
+      </p>
+    </section>
+
+    <section
+      class="constructor-layout max-w-[1440px] mx-auto px-4 sm:px-6 pb-10 grid xl:grid-cols-[minmax(340px,440px)_1fr] gap-6 items-start">
+      <form id="raspiska-form" class="space-y-3">
+        <div class="form-card">
+          <h2 class="form-card-title">1. Общие данные</h2>
+          <div class="form-card-body">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="field-label" for="city">Город составления</label>
+                <input type="text" id="city" name="city" class="field-input" placeholder="Москва"
+                  autocomplete="address-level2" />
+              </div>
+              <div>
+                <label class="field-label" for="docDate">Дата составления</label>
+                <input type="text" id="docDate" name="docDate" class="field-input" placeholder="дд.мм.гггг"
+                  inputmode="numeric" data-mask="date" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h2 class="form-card-title">2. Условия передачи денег</h2>
+          <div class="form-card-body">
+            <div>
+              <label class="field-label" for="purpose">Цель передачи</label>
+              <select id="purpose" name="purpose" class="field-select">
+                <option value="loan" selected>В долг (займ)</option>
+                <option value="payment">Оплата или задаток</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="field-label" for="returnDate">Срок возврата</label>
+                <input type="text" id="returnDate" name="returnDate" class="field-input" placeholder="дд.мм.гггг"
+                  inputmode="numeric" data-mask="date" />
+              </div>
+              <div>
+                <label class="field-label" for="interestType">Проценты</label>
+                <select id="interestType" name="interestType" class="field-select">
+                  <option value="none" selected>Без процентов</option>
+                  <option value="rate">Под проценты</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="interestRate">Ставка, % годовых</label>
+              <input type="number" id="interestRate" name="interestRate" class="field-input" placeholder="10" min="0"
+                max="365" step="0.1" inputmode="decimal" />
+              <p class="field-hint">Заполняется, если выбран вариант «Под проценты».</p>
+            </div>
+            <div>
+              <label class="field-label" for="basis">Основание платежа</label>
+              <input type="text" id="basis" name="basis" class="field-input"
+                placeholder="задаток за квартиру по адресу… / оплата по договору № … от …" />
+              <p class="field-hint">Заполняется для режима «Оплата или задаток».</p>
+            </div>
+            <div>
+              <label class="field-label" for="amount">Сумма в рублях</label>
+              <input type="number" id="amount" name="amount" class="field-input" placeholder="150000" min="0"
+                step="0.01" inputmode="decimal" />
+              <p class="field-hint" id="amountWordsHint"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h2 class="form-card-title">3. Получатель денег (Заёмщик)</h2>
+          <div class="form-card-body">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="field-label" for="receiverFio">ФИО</label>
+                <input type="text" id="receiverFio" name="receiverFio" class="field-input"
+                  placeholder="Иванов Иван Иванович" autocomplete="name" />
+              </div>
+              <div>
+                <label class="field-label" for="receiverBirth">Дата рождения</label>
+                <input type="text" id="receiverBirth" name="receiverBirth" class="field-input" placeholder="дд.мм.гггг"
+                  inputmode="numeric" data-mask="date" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="field-label has-count" for="receiverPassSer"><span>Серия паспорта</span><span
+                    class="mask-count" data-count-for="receiverPassSer">0/4</span></label>
+                <input class="field-input" id="receiverPassSer" name="receiverPassSer" placeholder="0000" maxlength="4"
+                  inputmode="numeric" data-mask="digits" data-digits="4" data-next="sellerPassportNumber" />
+              </div>
+              <div>
+                <label class="field-label has-count" for="receiverPassNum"><span>Номер паспорта</span><span
+                    class="mask-count" data-count-for="receiverPassNum">0/6</span></label>
+                <input class="field-input" id="receiverPassNum" name="receiverPassNum" placeholder="000000"
+                  maxlength="6" inputmode="numeric" data-mask="digits" data-digits="6" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="receiverPassIssued">Кем выдан</label>
+              <input type="text" id="receiverPassIssued" name="receiverPassIssued" class="field-input"
+                placeholder="ОВД района Тверской г. Москвы" />
+            </div>
+            <div>
+              <label class="field-label" for="receiverPassDate">Дата выдачи паспорта</label>
+              <input type="text" id="receiverPassDate" name="receiverPassDate" class="field-input"
+                placeholder="ДД.ММ.ГГГГ" inputmode="numeric" data-mask="date" />
+            </div>
+
+            <div>
+              <label class="field-label" for="receiverAddress">Адрес регистрации</label>
+              <input type="text" id="receiverAddress" name="receiverAddress" class="field-input"
+                placeholder="г. Москва, ул. …, д. …, кв. …" autocomplete="street-address" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h2 class="form-card-title">4. Плательщик (Займодавец)</h2>
+          <div class="form-card-body">
+            <div>
+              <label class="field-label" for="senderFio">ФИО</label>
+              <input type="text" id="senderFio" name="senderFio" class="field-input" placeholder="Петров Пётр Петрович"
+                autocomplete="name" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="field-label has-count" for="senderPassportLine"><span>Серия паспорта</span><span
+                    class="mask-count" data-count-for="senderPassportLine">0/4</span></label>
+                <input class="field-input" id="senderPassportLine" name="senderPassportLine" placeholder="0000"
+                  maxlength="4" inputmode="numeric" data-mask="digits" data-digits="4"
+                  data-next="sellerPassportNumber" />
+              </div>
+              <div>
+                <label class="field-label has-count" for="senderPassportLine"><span>Номер паспорта</span><span
+                    class="mask-count" data-count-for="senderPassportLine">0/6</span></label>
+                <input class="field-input" id="senderPassportLine" name="senderPassportLine" placeholder="000000"
+                  maxlength="6" inputmode="numeric" data-mask="digits" data-digits="6" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="senderPassIssued">Кем выдан</label>
+              <input type="text" id="senderPassIssued" name="senderPassIssued" class="field-input"
+                placeholder="ОВД района Тверской г. Москвы" />
+            </div>
+            <div>
+              <label class="field-label" for="senderPassDate">Дата выдачи паспорта</label>
+              <input type="text" id="senderPassDate" name="senderPassDate" class="field-input" placeholder="ДД.ММ.ГГГГ"
+                inputmode="numeric" data-mask="date" />
+            </div>
+
+            <div>
+              <label class="field-label" for="senderAddress">Адрес регистрации</label>
+              <input type="text" id="senderAddress" name="senderAddress" class="field-input"
+                placeholder="г. Москва, ул. …, д. …, кв. …" autocomplete="street-address" />
+            </div>
+          </div>
+        </div>
+
+      </form>
+
+      <div class="preview-column">
+        <div class="preview-toolbar no-print grid grid-cols-3 gap-3 mb-3">
+          <button type="button" id="download-docx"
+            class="btn-export h-11 w-full px-5 text-sm font-semibold rounded-xl transition-colors bg-white border border-slate-300 text-slate-800 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700">Скачать
+            Word (.docx)</button>
+          <button type="button" id="download-pdf"
+            class="btn-export h-11 w-full px-5 text-sm font-semibold rounded-xl transition-colors bg-white border border-slate-300 text-slate-800 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700">Скачать
+            PDF</button>
+          <button type="button" id="print-doc"
+            class="btn-export h-11 w-full px-5 text-sm font-semibold rounded-xl transition-colors bg-white border border-slate-300 text-slate-800 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700">Печать</button>
+        </div>
+        <div class="preview-wrap">
+          <div id="print-area">
+            <article id="document-sheet" class="a4-sheet" aria-live="polite"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-extra max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-2xl font-bold">Что проверить при составлении расписки</h2>
+        <ol class="mt-4 space-y-3 text-slate-700 list-decimal pl-5">
+          <li>
+            Сверьте паспорт получателя денег: ФИО, дата рождения, серия и номер паспорта, кем и когда выдан, адрес
+            регистрации. Данные в расписке должны без расхождений совпадать с паспортом — попросите получателя
+            вписать ФИО и поставить подпись собственноручно.
+          </li>
+          <li>
+            Укажите сумму цифрами и прописью, например: 150 000 (Сто пятьдесят тысяч) рублей 00 копеек. При
+            расхождении между цифрами и прописью суд ориентируется на сумму, написанную прописью.
+          </li>
+          <li>
+            Прямо укажите цель передачи денег. Для займа — что деньги передаются в долг с обязательством возврата
+            (ст. 807–808 ГК РФ). Для оплаты или задатка — основание платежа: номер и дату договора, адрес объекта
+            и предмет сделки.
+          </li>
+          <li>
+            Для займа зафиксируйте срок возврата (ст. 810 ГК РФ) и условие о процентах (ст. 809 ГК РФ). Если заём
+            беспроцентный, напишите это прямо: «проценты за пользование суммой займа не начисляются». Без такой
+            оговорки по займам между гражданами свыше 100 000 ₽ проценты начисляются по ключевой ставке Банка России.
+          </li>
+          <li>
+            Укажите дату и место составления. Без даты расписка теряет доказательственную силу: от неё отсчитываются
+            срок возврата и срок исковой давности.
+          </li>
+          <li>
+            Расписка составляется в одном экземпляре и хранится у того, кто передал деньги, до полного исполнения
+            обязательств. Получателю денег экземпляр не выдаётся.
+          </li>
+        </ol>
+        <p class="mt-4 text-sm text-slate-500">
+          Памятка носит справочный характер и не заменяет юридическую консультацию по конкретной ситуации.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-extra max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-2xl font-bold">Вопросы о расписке в получении денежных средств</h2>
+        <div class="faq-accordion mt-3">
+          <details class="faq-item" open>
+            <summary class="faq-summary">Нужно ли заверять расписку у нотариуса?<svg class="faq-chevron w-5 h-5"
+                viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg></summary>
+            <p>Нет. Расписка составляется в простой письменной форме и не требует нотариального удостоверения (ст. 808
+              ГК РФ). Достаточно собственноручной подписи получателя денег. Нотариальное удостоверение возможно по
+              желанию сторон.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Можно ли напечатать расписку на принтере?<svg class="faq-chevron w-5 h-5"
+                viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg></summary>
+            <p>Да, закон допускает печатный бланк. Однако юристы рекомендуют, чтобы получатель денег вписал своей рукой
+              не только подпись, но и полную расшифровку ФИО, чтобы при необходимости почерковедческая экспертиза легко
+              подтвердила авторство.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Нужны ли свидетели при передаче денег?<svg class="faq-chevron w-5 h-5"
+                viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg></summary>
+            <p>Присутствие свидетелей по закону не обязательно. Главное — корректно указать паспортные данные сторон,
+              сумму цифрами и прописью, дату составления и собственноручную подпись получателя денежных средств.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Как оформить возврат долга по расписке?<svg class="faq-chevron w-5 h-5"
+                viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg></summary>
+            <p>При полном возврате долга займодавец обязан вернуть оригинал расписки заёмщику, а также желательно
+              сделать на обороте документа отметку о получении всей суммы и отсутствии претензий с датой и подписью.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/docx@7.8.2/build/index.js"></script>
+  <script src="https://unpkg.com/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="js/money.js"></script>
+  <script src="js/masks.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/raspiska.js"></script>
+</body>
+
+</html>

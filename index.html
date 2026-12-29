@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>БланкПро — конструктор договоров и актов онлайн за 2 минуты</title>
+  <meta name="description" content="Онлайн-конструктор юридических договоров, расписок и актов по законодательству РФ. Живой предпросмотр листа А4, сумма прописью, скачивание в Word и PDF без регистрации." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { ink: "#0F172A", accent: "#2563EB", paper: "#F8FAFC" },
+          fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/app.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "БланкПро",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ru",
+    "description": "Онлайн-конструктор договоров, расписок и актов по законодательству Российской Федерации.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Нужна ли регистрация, чтобы скачать договор?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Регистрация не требуется. Документ заполняется в браузере и скачивается в форматах Word (.docx) и PDF." }
+      },
+      {
+        "@type": "Question",
+        "name": "Шаблоны соответствуют законодательству РФ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Бланки подготовлены с опорой на Гражданский кодекс РФ и актуальную практику 2026 года. Перед подписанием рекомендуется сверить реквизиты и условия конкретной сделки." }
+      },
+      {
+        "@type": "Question",
+        "name": "Где хранятся паспортные данные?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Сервис работает без серверной базы. Введённые сведения остаются в браузере пользователя и используются только для формирования документа." }
+      },
+      {
+        "@type": "Question",
+        "name": "Можно ли изменить текст договора после заполнения формы?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Да. После скачивания файла Word текст можно отредактировать под условия конкретной сделки." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-paper text-ink" data-page="home">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-8">
+      <div class="max-w-3xl">
+        <p class="text-sm font-semibold text-accent mb-3">Юридические бланки РФ · 2026</p>
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">Конструктор договоров и актов онлайн за 2 минуты</h1>
+        <p class="mt-5 text-lg text-slate-600 leading-relaxed">Актуальные бланки Российской Федерации 2026 года: договор найма квартиры, договор с самозанятым, ДКП автомобиля, расписка и акт выполненных работ. Суммы автоматически переводятся прописью, лист А4 обновляется сразу при вводе, готовый документ скачивается в Word (.docx) и PDF.</p>
+      </div>
+    </section>
+
+    <section id="documents" class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold">Документы</h2>
+          <p class="text-slate-600 mt-1">Готовые бланки для частных лиц и исполнителей, а также свой документ.</p>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        <article class="card p-5 flex flex-col">
+          <div class="w-10 h-10 rounded-lg bg-slate-100 text-ink flex items-center justify-center mb-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg">Аренда квартиры</h3>
+          <p class="text-sm text-slate-600 mt-2">Договор найма жилого помещения с паспортными данными, адресом, кадастровым номером, платой, залогом и сроком проживания.</p>
+          <p class="text-sm text-slate-500 mt-3">Для собственников и нанимателей жилья.</p>
+          <a href="arenda.html" class="btn-primary mt-5 self-start text-sm">Заполнить документ</a>
+        </article>
+
+        <article class="card p-5 flex flex-col">
+          <div class="w-10 h-10 rounded-lg bg-slate-100 text-ink flex items-center justify-center mb-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg">Самозанятый (НПД)</h3>
+          <p class="text-sm text-slate-600 mt-2">Договор оказания услуг с плательщиком налога на профессиональный доход, предметом работ, стоимостью и порядком приёмки.</p>
+          <p class="text-sm text-slate-500 mt-3">Для заказчиков и самозанятых исполнителей.</p>
+          <a href="samozanyatiy.html" class="btn-primary mt-5 self-start text-sm">Заполнить документ</a>
+        </article>
+
+        <article class="card p-5 flex flex-col">
+          <div class="w-10 h-10 rounded-lg bg-slate-100 text-ink flex items-center justify-center mb-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13h18l-1.5 5H4.5L3 13Z"/><path d="M5 13 7 7h10l2 6"/><circle cx="7.5" cy="18" r="1.4"/><circle cx="16.5" cy="18" r="1.4"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg">Авто (ДКП)</h3>
+          <p class="text-sm text-slate-600 mt-2">Договор купли-продажи транспортного средства с VIN, госномером, ПТС/СТС, ценой прописью и передачей автомобиля.</p>
+          <p class="text-sm text-slate-500 mt-3">Для продавцов и покупателей автомобилей.</p>
+          <a href="dkp-auto.html" class="btn-primary mt-5 self-start text-sm">Заполнить документ</a>
+        </article>
+
+        <article class="card p-5 flex flex-col">
+          <div class="w-10 h-10 rounded-lg bg-slate-100 text-ink flex items-center justify-center mb-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M9 13h6M9 17h4"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg">Расписка</h3>
+          <p class="text-sm text-slate-600 mt-2">Расписка в получении денежных средств с суммой прописью, сроком возврата и паспортными данными сторон.</p>
+          <p class="text-sm text-slate-500 mt-3">Для займов между физическими лицами.</p>
+          <a href="raspiska.html" class="btn-primary mt-5 self-start text-sm">Заполнить документ</a>
+        </article>
+
+        <article class="card p-5 flex flex-col">
+          <div class="w-10 h-10 rounded-lg bg-slate-100 text-ink flex items-center justify-center mb-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11 11 13 15 9"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg">Акт работ</h3>
+          <p class="text-sm text-slate-600 mt-2">Акт сдачи-приёмки выполненных работ или оказанных услуг со стоимостью, перечнем работ и подписями сторон.</p>
+          <p class="text-sm text-slate-500 mt-3">Для закрытия договора подряда или услуг.</p>
+          <a href="akt.html" class="btn-primary mt-5 self-start text-sm">Заполнить документ</a>
+        </article>
+
+        <article class="card p-5 flex flex-col">
+          <div class="w-10 h-10 rounded-lg bg-slate-100 text-ink flex items-center justify-center mb-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg">Свой документ</h3>
+          <p class="text-sm text-slate-600 mt-2">Загрузите свой договор в Word или TXT либо вставьте текст. Поля в скобках и пропуски ______ станут формой для заполнения.</p>
+          <p class="text-sm text-slate-500 mt-3">Для личных шаблонов, которые нужно быстро заполнить и распечатать.</p>
+          <a href="svoy-shablon.html" class="btn-primary mt-5 self-start text-sm">Заполнить документ</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+      <h2 class="text-2xl font-bold mb-6">Почему БланкПро</h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        <article class="card p-5">
+          <h3 class="font-semibold">Актуально по ГК РФ 2026</h3>
+          <p class="text-sm text-slate-600 mt-2">Формулировки опираются на Гражданский кодекс РФ: найм жилого помещения, подряд, купля-продажа и заём. В бланке сохраняется официальная структура юридического документа.</p>
+        </article>
+        <article class="card p-5">
+          <h3 class="font-semibold">Сумма прописью и реквизиты авто</h3>
+          <p class="text-sm text-slate-600 mt-2">Числовые суммы сразу переводятся в рубли и копейки прописью. В договоре купли-продажи автомобиля предусмотрены VIN, госномер и данные ПТС/СТС.</p>
+        </article>
+        <article class="card p-5">
+          <h3 class="font-semibold">Скачивание в .DOCX и PDF без регистрации</h3>
+          <p class="text-sm text-slate-600 mt-2">Готовый лист А4 выгружается в Word для правок и печатается в PDF. Аккаунт, оплата и отправка паспортных данных на сервер не требуются.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-2xl font-bold">Частые вопросы</h2>
+        <p class="text-slate-600 mt-2 mb-4">Кратко о заполнении, юридической силе бланков и обработке данных.</p>
+        <div class="faq-accordion">
+          <details class="faq-item" open>
+            <summary class="faq-summary">
+              <span>Нужна ли регистрация, чтобы скачать договор?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-panel">
+              <p>Регистрация не требуется. Документ заполняется в браузере и скачивается в форматах Word (.docx) и PDF.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Шаблоны соответствуют законодательству РФ?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-panel">
+              <p>Бланки подготовлены с опорой на Гражданский кодекс РФ и актуальную практику 2026 года. Перед подписанием рекомендуется сверить реквизиты и условия конкретной сделки. Шаблоны носят справочный характер и не заменяют консультацию юриста.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Где хранятся паспортные данные?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-panel">
+              <p>Сервис работает без серверной базы. Введённые сведения остаются в браузере пользователя и используются только для формирования документа. Подробности изложены в <a href="privacy.html" class="text-blue-600 underline hover:text-blue-800">политике конфиденциальности</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Можно ли изменить текст договора после заполнения формы?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-panel">
+              <p>Да. После скачивания файла Word текст можно отредактировать под условия конкретной сделки, сохранив реквизиты сторон и сумму прописью.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Какой договор использовать для сдачи квартиры?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-panel">
+              <p>Для передачи жилья гражданину во владение и пользование заключается договор найма жилого помещения по главе 35 ГК РФ. Конструктор «Аренда квартиры» формирует именно этот бланк.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/faq.js"></script>
+</body>
+</html>

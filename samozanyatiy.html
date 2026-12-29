@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Договор оказания услуг с самозанятым (НПД) — БланкПро</title>
+  <meta name="description"
+    content="Конструктор договора оказания услуг с самозанятым плательщиком НПД: живой предпросмотр листа А4, сумма прописью, скачивание в Word и PDF." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { ink: "#0F172A", accent: "#2563EB", paper: "#F8FAFC" },
+          fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+
+<body class="bg-paper text-ink" data-page="samozanyatiy" data-pdf-name="dogovor-samozanyatogo.pdf">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-8 pb-4 no-print">
+      <p class="text-sm font-semibold text-accent">Конструктор · 422-ФЗ и глава 39 ГК РФ</p>
+      <h1 class="text-3xl font-bold tracking-tight mt-1">Договор оказания услуг с самозанятым</h1>
+      <p class="text-slate-600 mt-2 max-w-3xl">Заполните форму — лист А4 обновляется сразу. Стоимость переводится в
+        рубли и копейки прописью. Готовый бланк скачивается в Word (.docx), PDF или отправляется на печать.</p>
+    </section>
+
+    <section
+      class="constructor-layout max-w-[1440px] mx-auto px-4 sm:px-6 pb-10 grid xl:grid-cols-[minmax(340px,440px)_1fr] gap-6 items-start">
+      <form id="npd-form" class="constructor-form space-y-3" autocomplete="on">
+        <div class="form-card" data-section="1">
+          <h2 class="form-card-title">1. Город и дата</h2>
+          <div class="form-card-body sm:grid-cols-2">
+            <div>
+              <label class="field-label" for="city">Город заключения</label>
+              <input class="field-input" id="city" name="city" placeholder="Москва" />
+            </div>
+            <div>
+              <label class="field-label" for="contractNumber">Номер договора</label>
+              <input class="field-input" id="contractNumber" name="contractNumber" placeholder="12/2026" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="field-label" for="contractDate">Дата договора</label>
+              <input class="field-input date-input" id="contractDate" name="contractDate" type="text"
+                inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10" autocomplete="off" data-mask="date"
+                data-date-kind="document" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card" data-section="2">
+          <h2 class="form-card-title">2. Заказчик</h2>
+          <div class="form-card-body">
+            <div>
+              <span class="field-label">Тип заказчика</span>
+              <div class="toggle" id="customer-type-toggle">
+                <button type="button" data-customer-type="org" class="is-on">Юрлицо / ИП</button>
+                <button type="button" data-customer-type="person">Физлицо</button>
+              </div>
+              <input type="hidden" id="customerType" name="customerType" value="org" />
+            </div>
+
+            <div id="customer-org-fields" class="space-y-3">
+              <div>
+                <span class="field-label">Форма заказчика</span>
+                <div class="toggle" id="org-kind-toggle">
+                  <button type="button" data-org-kind="ooo" class="is-on">ООО</button>
+                  <button type="button" data-org-kind="ip">ИП</button>
+                </div>
+                <input type="hidden" id="orgKind" name="orgKind" value="ooo" />
+              </div>
+              <div>
+                <label class="field-label" for="customerOrgName" id="customerOrgNameLabel">Наименование
+                  организации</label>
+                <input class="field-input" id="customerOrgName" name="customerOrgName" placeholder="ООО «Вектор»" />
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="field-label has-count" for="customerInn"><span>ИНН</span><span class="mask-count"
+                      data-count-for="customerInn">0/10</span></label>
+                  <input class="field-input" id="customerInn" name="customerInn" placeholder="0000000000" maxlength="10"
+                    inputmode="numeric" data-mask="digits" data-digits="10" />
+                </div>
+                <div>
+                  <label class="field-label has-count" for="customerOgrn"><span id="customerOgrnLabel">ОГРН</span><span
+                      class="mask-count" data-count-for="customerOgrn">0/13</span></label>
+                  <input class="field-input" id="customerOgrn" name="customerOgrn" placeholder="0000000000000"
+                    maxlength="13" inputmode="numeric" data-mask="digits" data-digits="13" />
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="customerSigner">Должность и ФИО руководителя (представителя)</label>
+                <input class="field-input" id="customerSigner" name="customerSigner"
+                  placeholder="Генеральный директор Иванов Иван Иванович" />
+              </div>
+              <div>
+                <label class="field-label" for="customerBasis">Основание полномочий</label>
+                <input class="field-input" id="customerBasis" name="customerBasis" value="" />
+                <p class="text-xs text-slate-500 mt-1">Например: Устава или Доверенности № 5 от 10.01.2026</p>
+              </div>
+              <div>
+                <label class="field-label" for="customerOrgAddress">Юридический адрес</label>
+                <input class="field-input" id="customerOrgAddress" name="customerOrgAddress"
+                  placeholder="г. Москва, ул. ..., д. ..., кв. ..." />
+              </div>
+              <div>
+                <label class="field-label has-count" for="customerAccount"><span>Расчётный счёт (р/с)</span><span
+                    class="mask-count" data-count-for="customerAccount">0/20</span></label>
+                <input class="field-input" id="customerAccount" name="customerAccount"
+                  placeholder="00000000000000000000" maxlength="20" inputmode="numeric" data-mask="digits"
+                  data-digits="20" data-next="customerBik" />
+              </div>
+              <div>
+                <label class="field-label has-count" for="customerBik"><span>БИК банка</span><span class="mask-count"
+                    data-count-for="customerBik">0/9</span></label>
+                <input class="field-input" id="customerBik" name="customerBik" placeholder="000000000" maxlength="9"
+                  inputmode="numeric" data-mask="digits" data-digits="9" data-next="customerCorrAccount" />
+              </div>
+              <div>
+                <label class="field-label has-count" for="customerCorrAccount"><span>Корреспондентский счёт
+                    (к/с)</span><span class="mask-count" data-count-for="customerCorrAccount">0/20</span></label>
+                <input class="field-input" id="customerCorrAccount" name="customerCorrAccount"
+                  placeholder="00000000000000000000" maxlength="20" inputmode="numeric" data-mask="digits"
+                  data-digits="20" data-next="customerBankName" />
+              </div>
+              <div>
+                <label class="field-label" for="customerBankName">Наименование банка</label>
+                <input class="field-input" id="customerBankName" name="customerBankName" placeholder="ПАО Сбербанк" />
+              </div>
+            </div>
+
+            <div id="customer-person-fields" class="space-y-3 hidden">
+              <div>
+                <label class="field-label" for="customerPersonName">ФИО полностью</label>
+                <input class="field-input" id="customerPersonName" name="customerPersonName"
+                  placeholder="Петров Пётр Петрович" />
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="field-label has-count" for="customerPassportSeries"><span>Серия паспорта</span><span
+                      class="mask-count" data-count-for="customerPassportSeries">0/4</span></label>
+                  <input class="field-input" id="customerPassportSeries" name="customerPassportSeries"
+                    placeholder="0000" maxlength="4" inputmode="numeric" data-mask="digits" data-digits="4"
+                    data-next="customerPassportNumber" />
+                </div>
+                <div>
+                  <label class="field-label has-count" for="customerPassportNumber"><span>Номер паспорта</span><span
+                      class="mask-count" data-count-for="customerPassportNumber">0/6</span></label>
+                  <input class="field-input" id="customerPassportNumber" name="customerPassportNumber"
+                    placeholder="000000" maxlength="6" inputmode="numeric" data-mask="digits" data-digits="6" />
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="customerPassportIssued">Кем выдан</label>
+                <input class="field-input" id="customerPassportIssued" name="customerPassportIssued"
+                  placeholder="ОВД района Арбат г. Москвы" />
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="field-label" for="customerPassportDate">Дата выдачи</label>
+                  <input class="field-input date-input" id="customerPassportDate" name="customerPassportDate"
+                    type="text" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10" autocomplete="off"
+                    data-mask="date" data-date-kind="issue" />
+                </div>
+                <div>
+                  <label class="field-label has-count" for="customerPassportCode"><span>Код подразделения</span><span
+                      class="mask-count" data-count-for="customerPassportCode">0/6</span></label>
+                  <input class="field-input" id="customerPassportCode" name="customerPassportCode" placeholder="000-000"
+                    maxlength="7" inputmode="numeric" data-mask="dept" data-digits="6" />
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="customerPersonAddress">Адрес регистрации</label>
+                <input class="field-input" id="customerPersonAddress" name="customerPersonAddress"
+                  placeholder="г. Москва, ул. Арбат, д. 5, кв. 12" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card" data-section="3">
+          <h2 class="form-card-title">3. Исполнитель (самозанятый, плательщик НПД)</h2>
+          <div class="form-card-body">
+            <div>
+              <label class="field-label" for="executorName">ФИО полностью</label>
+              <input class="field-input" id="executorName" name="executorName" placeholder="Сидорова Анна Ивановна" />
+            </div>
+            <div>
+              <label class="field-label has-count" for="executorInn"><span>ИНН самозанятого</span><span
+                  class="mask-count" data-count-for="executorInn">0/12</span></label>
+              <input class="field-input" id="executorInn" name="executorInn" placeholder="000000000000" maxlength="12"
+                inputmode="numeric" data-mask="digits" data-digits="12" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="field-label has-count" for="executorPassportSeries"><span>Серия паспорта</span><span
+                    class="mask-count" data-count-for="executorPassportSeries">0/4</span></label>
+                <input class="field-input" id="executorPassportSeries" name="executorPassportSeries" placeholder="0000"
+                  maxlength="4" inputmode="numeric" data-mask="digits" data-digits="4"
+                  data-next="executorPassportNumber" />
+              </div>
+              <div>
+                <label class="field-label has-count" for="executorPassportNumber"><span>Номер паспорта</span><span
+                    class="mask-count" data-count-for="executorPassportNumber">0/6</span></label>
+                <input class="field-input" id="executorPassportNumber" name="executorPassportNumber"
+                  placeholder="000000" maxlength="6" inputmode="numeric" data-mask="digits" data-digits="6" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="executorPassportIssued">Кем выдан</label>
+              <input class="field-input" id="executorPassportIssued" name="executorPassportIssued"
+                placeholder="ОВД района Тверской г. Москвы" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="field-label" for="executorPassportDate">Дата выдачи</label>
+                <input class="field-input date-input" id="executorPassportDate" name="executorPassportDate" type="text"
+                  inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10" autocomplete="off" data-mask="date"
+                  data-date-kind="issue" />
+              </div>
+              <div>
+                <label class="field-label has-count" for="executorPassportCode"><span>Код подразделения</span><span
+                    class="mask-count" data-count-for="executorPassportCode">0/6</span></label>
+                <input class="field-input" id="executorPassportCode" name="executorPassportCode" placeholder="000-000"
+                  maxlength="7" inputmode="numeric" data-mask="dept" data-digits="6" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="executorAddress">Адрес регистрации</label>
+              <input class="field-input" id="executorAddress" name="executorAddress"
+                placeholder="г. Москва, ул. ..., д. ..., кв. ..." />
+            </div>
+            <div>
+              <label class="field-label" for="executorSbpPhone">Телефон для оплаты через СБП</label>
+              <input class="field-input" id="executorSbpPhone" name="executorSbpPhone" type="text" inputmode="tel"
+                maxlength="18" autocomplete="tel" placeholder="+7 (000) 000-00-00" data-mask="phone" />
+            </div>
+            <div>
+              <label class="field-label has-count" for="executorAccount"><span>Расчётный счёт (р/с)</span><span
+                  class="mask-count" data-count-for="executorAccount">0/20</span></label>
+              <input class="field-input" id="executorAccount" name="executorAccount" placeholder="00000000000000000000"
+                maxlength="20" inputmode="numeric" data-mask="digits" data-digits="20" data-next="executorBik" />
+            </div>
+            <div>
+              <label class="field-label has-count" for="executorBik"><span>БИК банка</span><span class="mask-count"
+                  data-count-for="executorBik">0/9</span></label>
+              <input class="field-input" id="executorBik" name="executorBik" placeholder="000000000" maxlength="9"
+                inputmode="numeric" data-mask="digits" data-digits="9" data-next="executorCorrAccount" />
+            </div>
+            <div>
+              <label class="field-label has-count" for="executorCorrAccount"><span>Корреспондентский счёт
+                  (к/с)</span><span class="mask-count" data-count-for="executorCorrAccount">0/20</span></label>
+              <input class="field-input" id="executorCorrAccount" name="executorCorrAccount"
+                placeholder="00000000000000000000" maxlength="20" inputmode="numeric" data-mask="digits"
+                data-digits="20" data-next="executorBankName" />
+            </div>
+            <div>
+              <label class="field-label" for="executorBankName">Наименование банка</label>
+              <input class="field-input" id="executorBankName" name="executorBankName" placeholder="АО «ТБанк»" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card" data-section="4">
+          <h2 class="form-card-title">4. Услуги, сроки и оплата</h2>
+          <div class="form-card-body">
+            <div>
+              <label class="field-label" for="servicesText">Перечень и описание услуг / работ</label>
+              <textarea class="field-textarea" id="servicesText" name="servicesText" rows="4"
+                placeholder="Разработка дизайн-макетов и подготовка исходных файлов для печати"></textarea>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3 items-start">
+              <div>
+                <label class="field-label" for="serviceStart">Дата начала услуг</label>
+                <input class="field-input date-input" id="serviceStart" name="serviceStart" type="text"
+                  inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10" autocomplete="off" data-mask="date"
+                  data-date-kind="document" />
+              </div>
+              <div>
+                <label class="field-label" for="serviceEnd">Дата окончания услуг</label>
+                <input class="field-input date-input" id="serviceEnd" name="serviceEnd" type="text" inputmode="numeric"
+                  placeholder="ДД.ММ.ГГГГ" maxlength="10" autocomplete="off" data-mask="date"
+                  data-date-kind="document" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="servicePrice">Стоимость услуг, ₽</label>
+              <input class="field-input" id="servicePrice" name="servicePrice" inputmode="numeric" placeholder="0"
+                data-mask="amount" />
+              <p id="priceWordsHint" class="text-xs text-slate-500 mt-1"></p>
+            </div>
+            <div>
+              <label class="field-label" for="paymentOrder">Порядок оплаты</label>
+              <select class="field-select" id="paymentOrder" name="paymentOrder">
+                <option value="postpay">100% постоплата после подписания акта</option>
+                <option value="split">Предоплата 50% и 50% после сдачи</option>
+                <option value="prepay">100% предоплата</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="payDays">Срок оплаты в рабочих днях</label>
+              <input class="field-input" id="payDays" name="payDays" inputmode="numeric" maxlength="2" value="5"
+                data-mask="digits" />
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="preview-column">
+        <div class="preview-toolbar no-print grid grid-cols-3 gap-3 mb-3">
+          <button type="button" id="download-docx"
+            class="btn-export h-11 w-full px-5 text-sm font-semibold rounded-xl transition-colors bg-white border border-slate-300 text-slate-800 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700">Скачать
+            Word (.docx)</button>
+          <button type="button" id="download-pdf"
+            class="btn-export h-11 w-full px-5 text-sm font-semibold rounded-xl transition-colors bg-white border border-slate-300 text-slate-800 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700">Скачать
+            PDF</button>
+          <button type="button" id="print-doc"
+            class="btn-export h-11 w-full px-5 text-sm font-semibold rounded-xl transition-colors bg-white border border-slate-300 text-slate-800 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700">Печать</button>
+        </div>
+        <div class="preview-wrap">
+          <div id="print-area">
+            <article id="document-sheet" class="a4-sheet" aria-live="polite"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-extra max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+      <div class="card p-6 sm:p-8">
+        <h2 class="text-2xl font-bold">Что проверить перед договором с самозанятым</h2>
+        <ol class="mt-4 space-y-3 text-slate-700 list-decimal pl-5">
+          <li>Проверьте статус плательщика НПД на сайте ФНС или в приложении «Мой налог» на дату заключения договора.
+          </li>
+          <li>Сверьте ФИО и ИНН исполнителя с паспортом. Для заказчика-организации сверьте ИНН и ОГРН с выпиской ЕГРЮЛ
+            или ЕГРИП.</li>
+          <li>Зафиксируйте перечень услуг, сроки и стоимость. После оплаты получите чек из приложения «Мой налог».</li>
+          <li>Подпишите договор и акт оказанных услуг. Шаблон носит справочный характер и не заменяет консультацию
+            юриста или бухгалтера.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/docx@7.8.2/build/index.js"></script>
+  <script src="https://unpkg.com/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="js/money.js"></script>
+  <script src="js/masks.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/samozanyatiy.js"></script>
+</body>
+
+</html>
